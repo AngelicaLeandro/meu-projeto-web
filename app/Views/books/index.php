@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="/projeto/public/css/reset.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="/projeto/public/css/style.css">
+    <link rel="stylesheet" href="/projeto/public/css/actionsBar.css">
     <link rel="stylesheet" href="/projeto/public/css/livros.css">
     <link rel="stylesheet" href="/projeto/public/css/tabela.css">
     <script src="/projeto/public/js/botaoNav.js" defer></script>
@@ -49,9 +50,11 @@
                             <td><?= $livro['isbn'] ?></td>
                             <td><?= $livro['titulo'] ?></td>
                             <td><?= $livro['autor'] ?></td>
-                            <td class="btns-editar">
-                                <button class="btn-edit">Editar</button>
-                                <button class="btn-delete">Excluir</button>
+                            <td>
+                                <div class="btns-editar">
+                                    <button class="btn-edit">Editar</button>
+                                     <button class="btn-delete">Excluir</button>
+                                </div>
                             </td>
                         </tr>
                     <?php endforeach; ?>

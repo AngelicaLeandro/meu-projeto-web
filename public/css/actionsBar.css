@@ -1,24 +1,3 @@
-.btns-editar{
-display: flex;
-justify-content: flex-start;
-gap:15px
-}
-
-.btn-edit, .btn-delete{
-    border-radius: 5px;
-    padding: 5px;
-    border:solid #000 1px;
-}
-.btn-edit:hover{
-    background: #a3c6ee;
-}
-
-.btn-delete:hover{
-    background: #f3b2b2;
-}
-
-
-
 /* Barra de pesquisa */
 
 .actions-bar{
