@@ -105,7 +105,10 @@ body {
     padding: 40px;
 }
 
-
+.main-content > h3 {
+    margin: 0 0 15px;
+    font-size: 20px;
+}
 
 header{
     display:flex;
@@ -179,10 +182,7 @@ header h1{
     color:#42464E;
 }
 
-.main-content > h3 {
-    margin: 0 0 15px;
-    font-size: 20px;
-}
+
 
 .data-table{
     background: #e0e0e0; 

@@ -3,19 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <title>Biblioteca Digital - Novo Livro</title>
+    <link rel="stylesheet" href="/projeto/public/css/reset.css">
     <link rel="stylesheet" href="/projeto/public/css/style.css">
+    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+    <script src="/projeto/public/js/botaoNav.js" defer></script>
 </head>
 <body>
     <div class="container-dashboard">
-        <aside class="sidebar">
-            <h2>Biblioteca Digital</h2>
-            <nav>
-                <a href="/projeto/public/?url=dashboard">Início</a>   
-                <a href="/projeto/public/?url=livros" class="active">Livros</a>  
-                <a href="/projeto/public/?url=usuarios">Usuários</a>    
-                <a href="/projeto/public/?url=login">Sair</a>
-            </nav>
-        </aside>
+          <?php require_once __DIR__ . '/../components/sidebar.php'; ?>  
 
         <main class="main-content">
             <header>
@@ -88,5 +83,6 @@
             </form>
         </main>
     </div>
+ <?php require_once __DIR__ . '/../components/footer.php'; ?>    
 </body>
 </html>

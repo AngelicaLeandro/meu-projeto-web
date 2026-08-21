@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital - Dashboard</title>
-        <link rel="stylesheet" href="/projeto/public/css/reset.css">
-        <link rel="stylesheet" href="/projeto/public/css/admin.css">
-        <script src="/projeto/public/js/botaoNav.js" defer></script>
+    <link rel="stylesheet" href="/projeto/public/css/reset.css">
+    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+    <link rel="stylesheet" href="/projeto/public/css/admin.css">
+    <script src="/projeto/public/js/botaoNav.js" defer></script>
 </head>
 <body>
     <div class="container-dashboard">
