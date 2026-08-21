@@ -2,36 +2,55 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital - Dashboard</title>
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
+        <link rel="stylesheet" href="/projeto/public/css/reset.css">
+        <link rel="stylesheet" href="/projeto/public/css/admin.css">
+        <script src="/projeto/public/js/botaoNav.js" defer></script>
 </head>
 <body>
     <div class="container-dashboard">
         <aside class="sidebar">
             <h2>Biblioteca Digital</h2>
-            <nav>
-                <a href="/projeto/public/?url=dashboard" class="active">Início</a>   
-                <a href="/projeto/public/?url=livros">Livros</a>  
-                <a href="/projeto/public/?url=usuarios">Usuários</a>    
-                <a href="/projeto/public/?url=login">Sair</a>
+                <button id="btn-nav">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>     
+
+            <nav class="navbar">
+                <ul class = "menu">
+                    <li>
+                        <a href="/projeto/public/?url=dashboard" class="active">Início</a>
+                    </li>
+                    <li>
+                        <a href="/projeto/public/?url=livros">Livros</a>  
+                    </li>
+                    <li>
+                        <a href="/projeto/public/?url=usuarios">Usuários</a>    
+                    </li>
+                    <li>
+                        <a href="/projeto/public/?url=login">Sair</a>
+                    </li>
+                </ul>    
             </nav>
         </aside>
 
         <main class="main-content">
             <header>
                 <h1>Olá, fulano (a)!</h1>
-                <div class="user-info">Fulano (a) | <a href="/projeto/public/?url=login">Sair</a></div>
+                <div class="user-info"> <a href="/projeto/public/?url=login">Sair</a></div>
             </header>
 
             <p>Acompanhe o resumo das atividades hoje.</p>
 
-            <div class="stats-container" style="display: flex; gap: 20px; margin-bottom: 20px;">
-                <div class="stat-box" style="background: #e0e0e0; padding: 20px; border-radius: 8px;">
+            <div class="stats-container" >
+                <div class="stat-box">
                     <h3>LIVROS</h3>
                     <h2><?= $stats['livros'] ?></h2>
                     <p>Cadastrados</p>
                 </div>
-                <div class="stat-box" style="background: #e0e0e0; padding: 20px; border-radius: 8px;">
+                <div class="stat-box" >
                     <h3>USUÁRIOS</h3>
                     <h2><?= $stats['usuarios'] ?></h2>
                     <p>Ativos</p>
@@ -59,5 +78,9 @@
             </table>
         </main>
     </div>
+    <footer>
+        <h2>&copy; <?= date('Y') ?>  Biblioteca digital</h2>
+        <p>Todos os direitos reservados</p>
+    </footer>
 </body>
 </html>
