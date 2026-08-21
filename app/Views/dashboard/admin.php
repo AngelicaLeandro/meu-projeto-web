@@ -5,37 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital - Dashboard</title>
     <link rel="stylesheet" href="/projeto/public/css/reset.css">
-    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+    <link rel="stylesheet" href="/projeto/public/css/style.css">
     <link rel="stylesheet" href="/projeto/public/css/admin.css">
+    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+
     <script src="/projeto/public/js/botaoNav.js" defer></script>
+    
 </head>
 <body>
     <div class="container-dashboard">
-        <aside class="sidebar">
-            <h2>Biblioteca Digital</h2>
-                <button id="btn-nav">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>     
-
-            <nav class="navbar">
-                <ul class = "menu">
-                    <li>
-                        <a href="/projeto/public/?url=dashboard" class="active">Início</a>
-                    </li>
-                    <li>
-                        <a href="/projeto/public/?url=livros">Livros</a>  
-                    </li>
-                    <li>
-                        <a href="/projeto/public/?url=usuarios">Usuários</a>    
-                    </li>
-                    <li>
-                        <a href="/projeto/public/?url=login">Sair</a>
-                    </li>
-                </ul>    
-            </nav>
-        </aside>
+        <?php require_once __DIR__ . '/../components/sidebar.php'; ?> 
 
         <main class="main-content">
             <header>
@@ -79,9 +58,8 @@
             </table>
         </main>
     </div>
-    <footer>
-        <h2>&copy; <?= date('Y') ?>  Biblioteca digital</h2>
-        <p>Todos os direitos reservados</p>
-    </footer>
+
+    <?php require_once __DIR__ . '/../components/footer.php'; ?>   
+
 </body>
 </html>
