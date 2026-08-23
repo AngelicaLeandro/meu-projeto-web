@@ -24,7 +24,7 @@
                 <a href="/projeto/public/?url=usuarios">&larr; Voltar para listagem</a>
             </div>
 
-            <form action="/projeto/public/?url=usuarios" method="POST" enctype="multipart/form-data" class="form-container">
+            <form action="/projeto/public/?url=usuarios/salvar" method="POST" enctype="multipart/form-data" class="form-container">
                 <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
                     <div style="width: 100px; height: 100px; border: 1px dashed #000; display: flex; align-items: center; justify-content: center;">
                         <span>Foto</span>

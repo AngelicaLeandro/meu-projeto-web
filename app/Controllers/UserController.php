@@ -1,5 +1,8 @@
 <?php
 
+namespace app\Controllers;
+use app\Models\Usuario;
+
 class UserController {
     
     public function index() {
@@ -13,5 +16,21 @@ class UserController {
 
     public function create() {
         require_once __DIR__ . '/../Views/users/create.php';
+    }
+
+    public function save(){
+        $nome = $_POST['nome'] ?? '';
+        $email = $_POST['email'] ?? '';
+        $telefone = $_POST['senha']?? '';
+        $cpf = $_POST['cpf'] ?? '';
+        $senha=$_POST['senha']??'';
+        $tipo_usuario = $_POST['tipo_usuario'] ?? '';
+
+        $senha = password_hash($senha, PASSWORD_DEFAULT);
+        $foto_perfil = null;
+
+        $model = new Usuario();
+        $model->inserir($nome,$email,$senha,$telefone,$foto_perfil,$cpf,$tipo_usuario);
+
     }
 }
