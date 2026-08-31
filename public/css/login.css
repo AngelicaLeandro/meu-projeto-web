@@ -1,0 +1,240 @@
+body {
+    background-color: #131416;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    font-size: 14px;
+    justify-content: center;
+    min-height: 100vh;
+    width: 100%;
+    display:grid;
+    grid-template-columns: 1fr 2fr;
+    grid-template-areas: "anside main";
+    align-items: center;
+    gap:10px;
+}
+
+.lado-esquerdo {
+    grid-area: anside;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: 20px;
+}
+
+
+.lado-esquerdo h2 {
+
+    color: white;
+    font-family:  Arial, Helvetica, sans-serif;
+    font-size: clamp(27px, 4vw, 50px);
+    font-weight: 700;
+    margin: 0;
+    text-align: center;
+}
+.nome-completo {
+    display: inline;
+}
+
+
+.login-container {
+    grid-area:main;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 480px;
+    background: #fffefe;
+    border: 1px solid #dbdbdb;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,.08);
+}
+
+.icon-header {
+    color:#131416;;
+}
+
+.login-box h2 {
+    font-size: 24px;
+    color: #262626;
+}
+
+form {
+    width: 100%;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #262626;
+}
+
+.input-group input {
+    padding: 12px;
+    border: 1px solid #dbdbdb;
+    border-radius: 5px;
+    font-size: 14px;
+}
+
+.input-group input:focus {
+    border-color: #0095f6;
+}
+
+.input-password-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.input-password-wrapper input {
+    width: 100%;
+    padding-right: 40px; 
+}
+
+.btn-toggle-password {
+    position: absolute;
+    right: 12px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+}
+
+.btn-toggle-password:hover {
+    color: #0095f6;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.forgot-link {
+    color: #0095f6;
+    text-decoration: none;
+}
+
+.forgot-link:hover {
+    text-decoration: underline;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: #0095f6;
+    color: #fff;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: .3s;
+}
+
+.btn-submit:hover {
+    background: #086bae;
+}
+
+.divider {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    margin: 15px 0;
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 35%;
+    height: 1px;
+    background: #dbdbdb;
+}
+
+.divider::before {
+    left: 0;
+}
+
+.divider::after {
+    right: 0;
+}
+
+.divider span {
+    padding: 0 10px;
+    color: #262626;
+    font-size: 13px;
+}
+
+.social-login {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    gap: 10px;
+}
+
+.btn-social {
+    flex: 1;
+    padding: 10px;
+    border: 1px solid #dbdbdb;
+    background: white;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: .3s;
+}
+
+.btn-social:hover {
+    background: #086bae;
+    color: white;
+}
+.mensagem_erro {
+    color:  #6b0202;
+    background-color: rgb(236, 172, 172);
+    border-radius: 10px;
+    padding: 10px;
+}
+
+@media (max-width: 768px) {
+    body{
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        grid-template-areas: "anside" "main" ;
+        align-content: center;
+                gap:10px;
+
+    }
+    .lado-esquerdo{
+        padding: 40px;
+    }
+    .login-box {
+        width: 90%;
+        padding: 25px;
+    }
+    .login-container, .lado-esquerdo{
+        justify-content: center;
+    }
+  
+
+}

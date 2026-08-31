@@ -1,0 +1,223 @@
+.inicio-conteudo {
+    width: 100%;
+}
+
+.inicio-boas-vindas {
+    margin-bottom: 30px;
+}
+
+.inicio-boas-vindas h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.inicio-boas-vindas p {
+    margin: 0;
+    color: #6b7280;
+    font-size: 15px;
+}
+
+
+
+.inicio-acesso {
+    margin-bottom: 45px;
+}
+
+.inicio-card {
+    width: 100%;
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 25px 30px;
+
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+
+    text-decoration: none;
+    color: #000000;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+
+    transition: 0.2s ease;
+}
+
+.inicio-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.09);
+}
+
+.inicio-card h3 {
+    margin: 0 0 8px;
+    font-size: 20px;
+}
+
+.inicio-card p {
+    margin: 0;
+    color: #6b7280;
+}
+
+.inicio-card-seta {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+
+
+.livros-recentes {
+    width: 100%;
+}
+
+.secao-titulo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.secao-titulo h2 {
+    margin: 0;
+    font-size: 22px;
+}
+
+.secao-titulo a {
+    text-decoration: none;
+    color: #131416;
+    font-weight: 600;
+}
+
+.secao-titulo a:hover {
+    text-decoration: underline;
+}
+
+
+
+
+.livros-recentes-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+
+
+
+.livro-recente {
+    background: #ffffff;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+
+    overflow: hidden;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+
+    transition: 0.2s ease;
+}
+
+.livro-recente:hover {
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.08);
+}
+
+
+
+.livro-capa {
+    width: 100%;
+    height: 250px;
+
+    background: #eeeeee;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    overflow: hidden;
+}
+
+.livro-capa img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.sem-capa {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+
+
+
+.livro-info {
+    padding: 18px;
+}
+
+.livro-info h3 {
+    margin: 0 0 7px;
+
+    font-size: 17px;
+    font-weight: 700;
+
+    line-height: 1.3;
+}
+
+.livro-info p {
+    margin: 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+
+
+.nenhum-livro {
+    padding: 30px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+
+    text-align: center;
+
+    color: #6b7280;
+}
+
+
+
+
+@media only screen and (max-width: 900px) {
+
+    .livros-recentes-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+@media only screen and (max-width: 600px) {
+
+    .livros-recentes-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .inicio-card {
+        padding: 20px;
+    }
+
+    .secao-titulo {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+}
+
