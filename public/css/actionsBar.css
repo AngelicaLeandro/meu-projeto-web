@@ -9,15 +9,16 @@
 .btn-primary {
     border: solid 1px black;
     background: #a3c6ee;
-    border-radius: 10px;
+    border-radius: 8px;
     padding: 10px;
     color: #000;
     cursor: pointer;
+    font-weight: bold;
+
 }
 
 .btn-primary:hover {
-    background: #a3c6ee;
-    font-weight: bold;
+    background-color: #6d9eeb;
 }
 
 .form-busca {

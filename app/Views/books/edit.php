@@ -6,11 +6,10 @@
 
     <title>Biblioteca Digital - Editar Livro</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
-    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
-
-    <script src="/projeto/public/js/botaoNav.js" defer></script>
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/formulario.css">
+    <script src="<?= BASE_URL ?>js/botaoNav.js" defer></script> 
 </head>
 
 <body>
@@ -32,7 +31,7 @@
                 <?php endif; ?>
 
                 |
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -52,14 +51,14 @@
 
         <div style="margin-bottom: 20px;">
 
-            <a href="/projeto/public/?url=livros">
+            <a href="<?= BASE_URL ?>?url=livros">
                 &larr; Voltar para listagem
             </a>
 
         </div>
 
         <form
-            action="/projeto/public/?url=livros/atualizar"
+            action="<?= BASE_URL ?>?url=livros/atualizar"
             method="POST"
             enctype="multipart/form-data"
             class="form-container"
@@ -211,7 +210,7 @@
                     <div style="margin: 10px 0;">
 
                         <img
-                            src="/projeto/public/uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
+                            src="<?= BASE_URL ?>uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
                             alt="Capa do livro"
                             style="max-width: 150px; max-height: 200px;"
                         >
@@ -282,7 +281,7 @@
                 </button>
 
                 <a
-                    href="/projeto/public/?url=livros"
+                    href="<?= BASE_URL ?>?url=livros"
                     class="btn-secondary"
                     style="
                         margin-left: 10px;

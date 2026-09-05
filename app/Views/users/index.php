@@ -6,13 +6,13 @@
 
     <title>Biblioteca Digital - Gerenciar Usuários</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="/projeto/public/css/actionsBar.css">
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
-    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/actionsBar.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/tabela.css">
 
-    <script src="/projeto/public/js/botaoNav.js" defer></script>
+    <script src="<?= BASE_URL ?>js/botaoNav.js" defer></script>
 </head>
 
 <body>
@@ -34,7 +34,7 @@
                 <?php endif; ?>
 
                 |
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -65,7 +65,7 @@
         <div class="actions-bar">
 
             <form
-                action="/projeto/public/"
+                action="<?= BASE_URL ?>"
                 method="GET"
                 class="form-busca"
             >
@@ -95,7 +95,7 @@
             </form>
 
             <a
-                href="/projeto/public/?url=usuarios/novo"
+                href="<?= BASE_URL ?>?url=usuarios/novo"
                 class="btn-primary"
             >
                 + NOVO USUÁRIO
@@ -164,14 +164,14 @@
                                 <div class="btns-editar">
 
                                     <a
-                                        href="/projeto/public/?url=usuarios/editar&id=<?= $usuario['id'] ?>"
+                                        href="<?= BASE_URL ?>?url=usuarios/editar&id=<?= $usuario['id'] ?>"
                                         class="btn-edit"
                                     >
                                         Editar
                                     </a>
 
                                     <a
-                                        href="/projeto/public/?url=usuarios/excluir&id=<?= $usuario['id'] ?>"
+                                        href="<?= BASE_URL ?>?url=usuarios/excluir&id=<?= $usuario['id'] ?>"
                                         class="btn-delete"
                                         onclick="return confirm('Tem certeza que deseja excluir este usuário?');"
                                     >

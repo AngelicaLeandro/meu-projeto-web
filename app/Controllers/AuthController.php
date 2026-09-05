@@ -15,31 +15,24 @@ class AuthController
     {
    
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header('Location: /projeto/public/?url=login');
+            header('Location: '.BASE_URL. '?url=login');
     
             exit;
         }
 
         $username = trim($_POST['username'] ?? '');
         $password = $_POST['password'] ?? '';
-
         $erros = [];
 
         if ($username === '' || $password === '') {
             $erros[] = '* Preencha todos os campos.';
-        }else{
-            if(!filter_var($username,FILTER_VALIDATE_EMAIL)){
+        }elseif(!filter_var($username,FILTER_VALIDATE_EMAIL)){
                 $erros[] = '* E-mail inválido.';
-        }
-
-            if(strlen($password) < 8){
-                $erros[] = '* A senha deve possuir ao menos 8 caracteres.';
-        }
         }
 
         if(!empty($erros)){
             $_SESSION['mensagem_erro'] = $erros;
-            header('Location: /projeto/public/?url=login');
+            header('Location:' .BASE_URL.'?url=login');
             exit;
         }
 
@@ -49,7 +42,7 @@ class AuthController
         if (!$usuario || !password_verify($password, $usuario['senha'])) {
             $erros[] = '* E-mail ou senha incorretos.';
             $_SESSION['mensagem_erro'] = $erros;
-            header('Location: /projeto/public/?url=login');
+            header('Location:'.BASE_URL.'?url=login');
             exit;
         }
 
@@ -61,7 +54,7 @@ class AuthController
         $_SESSION['usuario_email'] = $usuario['email'];
         $_SESSION['tipo_usuario'] = $usuario['tipo_usuario'];
 
-        header('Location: /projeto/public/?url=inicio');
+        header('Location:' .BASE_URL.'?url=inicio');
         exit;
     }
 
@@ -85,7 +78,7 @@ class AuthController
 
         session_destroy();
 
-        header('Location: /projeto/public/?url=login');
+        header('Location:' .BASE_URL. '?url=login');
         exit;
     }
 }

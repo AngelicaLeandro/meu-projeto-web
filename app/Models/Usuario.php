@@ -63,6 +63,15 @@ class Usuario extends Model
         return $stmt->fetch();
     }
 
+    public function buscarPorCpf($cpf){
+        $sql = "SELECT * FROM usuario WHERE cpf = :cpf";
+        $stmt = $this->db->prepare($sql);
+        $stmt->bindValue(':cpf',$cpf);
+        $stmt->execute();
+
+        return $stmt->fetch();
+    }
+
     public function inserir(
         $nome,
         $email,
@@ -72,6 +81,8 @@ class Usuario extends Model
         $cpf,
         $tipo_usuario
     ) {
+
+    
         $sql = "INSERT INTO usuario
                 (
                     nome,

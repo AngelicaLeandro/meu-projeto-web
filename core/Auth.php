@@ -7,7 +7,7 @@ class Auth
     public static function verificar()
     {
         if (!isset($_SESSION['usuario_id'])) {
-            header('Location: /projeto/public/?url=login');
+            header('Location:' .BASE_URL. '?url=login');
             exit;
         }
     }
@@ -20,7 +20,7 @@ class Auth
             !isset($_SESSION['tipo_usuario']) ||
             $_SESSION['tipo_usuario'] !== 'administrador'
         ) {
-            header('Location: /projeto/public/?url=inicio');
+            header('Location:' .BASE_URL. '?url=inicio');
             exit;
         }
     }
@@ -33,7 +33,7 @@ class Auth
             !isset($_SESSION['tipo_usuario']) ||
             $_SESSION['tipo_usuario'] !== 'leitor'
         ) {
-            header('Location: /projeto/public/?url=dashboard');
+            header('Location:' .BASE_URL .'?url=dashboard');
             exit;
         }
     }

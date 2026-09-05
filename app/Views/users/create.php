@@ -14,31 +14,27 @@
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/reset.css"
+        href="<?= BASE_URL ?>css/reset.css"
     >
 
     <link
         rel="stylesheet"
         href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
     >
+  
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/actionsBar.css"
+        href="<?= BASE_URL ?>css/style.css"
     >
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/style.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/projeto/public/css/formulario.css"
+        href="<?= BASE_URL ?>css/formulario.css"
     >
 
     <script
-        src="/projeto/public/js/botaoNav.js"
+        src="<?= BASE_URL ?>js/botaoNav.js"
         defer
     ></script>
 
@@ -64,7 +60,7 @@
 
                 |
 
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -74,7 +70,7 @@
 
         <div style="margin-bottom: 20px;">
 
-            <a href="/projeto/public/?url=usuarios">
+            <a href="<?= BASE_URL ?>?url=usuarios" >
                 &larr; Voltar para listagem
             </a>
 
@@ -83,8 +79,9 @@
         <?php if (!empty($_SESSION['erro'])): ?>
 
             <div class="mensagem erro">
-
-                <?= htmlspecialchars($_SESSION['erro']) ?>
+                <?php foreach ($_SESSION['erro'] as $erro): ?>
+                    <p><?= htmlspecialchars($erro) ?></p>
+                <?php endforeach; ?>
 
             </div>
 
@@ -92,20 +89,17 @@
 
         <?php endif; ?>
 
-        <form
-            action="/projeto/public/?url=usuarios/salvar"
+        <form 
+            action="<?= BASE_URL ?>?url=usuarios/salvar"
             method="POST"
             enctype="multipart/form-data"
             class="form-container"
+            novalidate
         >
 
-            <div
-                style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;"
-            >
+            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
 
-                <div
-                    style="width: 100px; height: 100px; border: 1px dashed #000; display: flex; align-items: center; justify-content: center;"
-                >
+                <div class="foto_perfil" id = "previaFoto">
 
                     <span>
                         Foto
@@ -113,11 +107,7 @@
 
                 </div>
 
-                <div>
-
-                    <label for="foto_perfil">
-                        Foto de perfil
-                    </label>
+                <div class="input-foto-container">
 
                     <input
                         type="file"
@@ -142,7 +132,8 @@
                     name="nome"
                     required
                     maxlength="100"
-                    style="width: 100%;"
+                    placeholder ="Digite o nome completo"
+                    value="<?= htmlspecialchars($nome ?? '') ?>"
                 >
 
             </div>
@@ -163,7 +154,8 @@
                         name="cpf"
                         required
                         maxlength="14"
-                        style="width: 100%;"
+                        placeholder ="000.000.000-00"
+                        value="<?=htmlspecialchars($cpf ?? '') ?>"
                     >
 
                 </div>
@@ -180,7 +172,8 @@
                         name="email"
                         required
                         maxlength="100"
-                        style="width: 100%;"
+                        placeholder = "exemplo@email.com"
+                        value = "<?=htmlspecialchars($email ?? '')?>"
                     >
 
                 </div>
@@ -197,7 +190,8 @@
                         name="telefone"
                         required
                         maxlength="20"
-                        style="width: 100%;"
+                        placeholder="(00) 00000-0000"
+                        value = "<?=htmlspecialchars($telefone ?? '') ?>"
                     >
 
                 </div>
@@ -222,7 +216,7 @@
                         name="senha"
                         required
                         minlength="6"
-                        style="width: 100%;"
+                        placeholder="Exemplo@1"
                     >
 
                      <button
@@ -267,7 +261,7 @@
                         id="tipo_usuario"
                         name="tipo_usuario"
                         required
-                        style="width: 100%; padding: 5px;"
+                        style="padding: 5px;"
                     >
 
                         <option value="leitor">
@@ -294,9 +288,8 @@
                 </button>
 
                 <a
-                    href="/projeto/public/?url=usuarios"
+                    href="<?= BASE_URL ?>?url=usuarios"
                     class="btn-secondary"
-                    style="margin-left: 10px; text-decoration: none; padding: 10px; background: #ccc; color: #000; border-radius: 4px;"
                 >
                     CANCELAR
                 </a>
@@ -325,7 +318,29 @@ togglePassword.addEventListener('click', () => {
     }
 
 });
+</script>
 
+<script>
+const inputFoto = document.querySelector('#foto_perfil');
+const previewFoto = document.querySelector('#previaFoto');
+
+inputFoto.addEventListener('change', function () {
+
+    const arquivo = this.files[0];
+
+    if (!arquivo) {
+        previeaFoto.innerHTML = '<span>Foto</span>';
+        return;
+    }
+
+    const imagem = document.createElement('img');
+
+    imagem.src = URL.createObjectURL(arquivo);
+    imagem.alt = 'Prévia da foto de perfil';
+
+    previewFoto.innerHTML = '';
+    previewFoto.appendChild(imagem);
+});
 </script>
 
 </body>

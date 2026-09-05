@@ -14,21 +14,21 @@
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/reset.css"
+        href="<?= BASE_URL ?>css/reset.css"
     >
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/style.css"
+        href="<?= BASE_URL ?>css/style.css"
     >
 
     <link
         rel="stylesheet"
-        href="/projeto/public/css/inicio.css"
+        href="<?= BASE_URL ?>css/inicio.css"
     >
 
     <script
-        src="/projeto/public/js/botaoNav.js"
+        src="<?= BASE_URL ?>/js/botaoNav.js"
         defer
     ></script>
 
@@ -52,7 +52,7 @@
 
                 |
 
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -78,7 +78,7 @@
             <div class="inicio-acesso">
 
                 <a
-                    href="/projeto/public/?url=livros"
+                    href="<?= BASE_URL ?>?url=livros"
                     class="inicio-card"
                 >
 
@@ -104,7 +104,7 @@
                 ): ?>
 
                     <a
-                        href="/projeto/public/?url=usuarios"
+                        href="<?= BASE_URL ?>?url=usuarios"
                         class="inicio-card"
                     >
 
@@ -137,7 +137,7 @@
                     </h2>
 
                     <a
-                        href="/projeto/public/?url=livros"
+                        href="<?= BASE_URL ?>?url=livros"
                     >
                         Ver todos
                     </a>
@@ -157,7 +157,7 @@
                                     <?php if (!empty($livro['capa'])): ?>
 
                                         <img
-                                            src="/projeto/public/uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
+                                            src="<?= BASE_URL ?>uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
                                             alt="Capa de <?= htmlspecialchars($livro['titulo']) ?>"
                                         >
 

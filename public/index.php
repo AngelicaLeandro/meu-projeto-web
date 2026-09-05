@@ -2,6 +2,8 @@
 
 session_start();
 
+require_once __DIR__ . '/../config/config.php';
+
 require_once __DIR__ . '/../core/Database.php';
 require_once __DIR__ . '/../core/Model.php';
 
@@ -42,7 +44,9 @@ switch ($route) {
     case 'livros':
         (new \app\Controllers\BookController())->index();
         break;
-
+    case 'perfil':
+        (new \app\Controllers\UserController())->perfil();
+        break;
     case 'livros/novo':
         (new \app\Controllers\BookController())->create();
         break;

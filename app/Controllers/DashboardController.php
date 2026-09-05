@@ -7,12 +7,12 @@ class DashboardController
     public function admin()
     {
         if (!isset($_SESSION['usuario_id'])) {
-            header('Location: /projeto/public/?url=login');
+            header('Location:'.BASE_URL.'?url=login');
             exit;
         }
 
-        if ($_SESSION['usuario_tipo'] !== 'administrador') {
-            header('Location: /projeto/public/?url=inicio');
+        if ($_SESSION['tipo_usuario'] !== 'administrador') {
+            header('Location:' .BASE_URL.'?url=inicio');
             exit;
         }
 
@@ -35,7 +35,7 @@ class DashboardController
     public function leitor()
     {
         if (!isset($_SESSION['usuario_id'])) {
-            header('Location: /projeto/public/?url=login');
+            header('Location:' .BASE_URL.'?url=login');
             exit;
         }
 

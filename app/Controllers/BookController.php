@@ -112,7 +112,7 @@ class BookController
             $_SESSION['erro'] = 'Não foi possível cadastrar o livro.';
         }
 
-        header('Location: /projeto/public/?url=livros');
+        header('Location:' .BASE_URL.'?url=livros');
         exit;
     }
 
@@ -121,7 +121,7 @@ class BookController
         $id = $_GET['id'] ?? null;
 
         if (!$id) {
-            header('Location: /projeto/public/?url=livros');
+            header('Location:' .BASE_URL. '?url=livros');
             exit;
         }
 
@@ -132,7 +132,7 @@ class BookController
 
         if (!$livro) {
             $_SESSION['erro'] = 'Livro não encontrado.';
-            header('Location: /projeto/public/?url=livros');
+            header('Location:'.BASE_URL.'?url=livros');
             exit;
         }
 
@@ -155,7 +155,7 @@ class BookController
 
         if (!$livro) {
             $_SESSION['erro'] = 'Livro não encontrado.';
-            header('Location: /projeto/public/?url=livros');
+            header('Location:'.BASE_URL.'?url=livros');
             exit;
         }
 
@@ -235,7 +235,7 @@ class BookController
             $_SESSION['erro'] = 'Não foi possível atualizar o livro.';
         }
 
-        header('Location: /projeto/public/?url=livros');
+        header('Location:'.BASE_URL.'?url=livros');
         exit;
     }
 
@@ -244,7 +244,7 @@ class BookController
         $id = $_GET['id'] ?? null;
 
         if (!$id) {
-            header('Location: /projeto/public/?url=livros');
+            header('Location:' .BASE_URL.'?url=livros');
             exit;
         }
 
@@ -257,7 +257,7 @@ class BookController
             $_SESSION['erro'] = 'Erro: ' . $e->getMessage();
         }
 
-        header('Location: /projeto/public/?url=livros');
+        header('Location:' .BASE_URL.'?url=livros');
         exit;
     }
 }

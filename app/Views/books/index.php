@@ -6,14 +6,14 @@
 
     <title>Biblioteca Digital - Gerenciar Livros</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
-    <link rel="stylesheet" href="/projeto/public/css/actionsBar.css">
-    <link rel="stylesheet" href="/projeto/public/css/livros.css">
-    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/actionsBar.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/livros.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/tabela.css">
 
-    <script src="/projeto/public/js/botaoNav.js" defer></script>
+    <script src="<?= BASE_URL ?>js/botaoNav.js" defer></script> 
 </head>
 
 <body>
@@ -35,7 +35,7 @@
 
                 |
 
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -65,7 +65,7 @@
         <div class="actions-bar">
 
             <form
-                action="/projeto/public/"
+                action="<?= BASE_URL ?>"
                 method="GET"
                 class="form-busca"
             >
@@ -100,7 +100,7 @@
             ): ?>
 
                 <a
-                    href="/projeto/public/?url=livros/novo"
+                    href="<?= BASE_URL ?>?url=livros/novo"
                     class="btn-primary"
                 >
                     + NOVO LIVRO
@@ -152,7 +152,7 @@
                                 <?php if (!empty($livro['capa'])): ?>
 
                                     <img
-                                        src="/projeto/public/uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
+                                        src="<?= BASE_URL ?>uploads/capas/<?= htmlspecialchars($livro['capa']) ?>"
                                         alt="Capa de <?= htmlspecialchars($livro['nome_livro']) ?>"
                                         style="width: 60px; height: 85px; object-fit: cover; border-radius: 5px;"
                                     >
@@ -200,14 +200,14 @@
                                     ): ?>
 
                                         <a
-                                            href="/projeto/public/?url=livros/editar&id=<?= $livro['id_livro'] ?>"
+                                            href="<?= BASE_URL ?>?url=livros/editar&id=<?= $livro['id_livro'] ?>"
                                             class="btn-edit"
                                         >
                                             Editar
                                         </a>
 
                                         <a
-                                            href="/projeto/public/?url=livros/excluir&id=<?= $livro['id_livro'] ?>"
+                                            href="<?= BASE_URL ?>?url=livros/excluir&id=<?= $livro['id_livro'] ?>"
                                             class="btn-delete"
                                             onclick="return confirm('Tem certeza que deseja excluir este livro?');"
                                         >

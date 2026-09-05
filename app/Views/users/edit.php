@@ -6,10 +6,12 @@
 
     <title>Biblioteca Digital - Editar Usuário</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/formulario.css">
 
-    <script src="/projeto/public/js/botaoNav.js" defer></script>
+
+    <script src="<?= BASE_URL ?>js/botaoNav.js" defer></script>
 </head>
 
 <body>
@@ -31,7 +33,7 @@
                 <?php endif; ?>
 
                 |
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -41,18 +43,65 @@
 
         <div style="margin-bottom: 20px;">
 
-            <a href="/projeto/public/?url=usuarios">
+            <a href="<?= BASE_URL ?>?url=usuarios">
                 &larr; Voltar para listagem
             </a>
 
         </div>
 
+        <?php if (!empty($_SESSION['erro'])): ?>
+
+            <div class="mensagem erro">
+
+                <?= htmlspecialchars($_SESSION['erro']) ?>
+
+            </div>
+
+            <?php unset($_SESSION['erro']); ?>
+
+        <?php endif; ?>
+        
         <form
-            action="/projeto/public/?url=usuarios/atualizar"
+            action="<?= BASE_URL ?>?url=usuarios/atualizar"
             method="POST"
             enctype="multipart/form-data"
             class="form-container"
+            novalidate
         >
+
+        
+            <div style="display: flex; gap: 20px; align-items: center; margin-bottom: 20px;">
+
+                <div class="foto_perfil" id = "previaFoto">
+                    <?php if(!empty($usuario['foto_perfil'])):?>
+                        <img src="<?= BASE_URL ?>uploads/perfis/<?= htmlspecialchars($usuario['foto_perfil']) ?>">
+                    <?php else: ?>
+
+                    <span>
+                        Foto
+                    </span>
+                    <?php endif;?>
+
+                </div>
+
+                <div class="input-foto-container">
+
+                     <label style="margin-left:10px" for="foto_perfil">
+                        Alterar foto
+                    </label>
+
+                    <input
+                        type="file"
+                        id="foto_perfil"
+                        name="foto_perfil"
+                        accept="image/jpeg,image/png,image/webp"
+                      
+                        
+                    >
+
+                </div>
+
+            </div>
 
             <input
                 type="hidden"
@@ -72,7 +121,7 @@
                     name="nome"
                     value="<?= htmlspecialchars($usuario['nome']) ?>"
                     required
-                    style="width: 100%;"
+                    
                 >
 
             </div>
@@ -91,7 +140,7 @@
                         name="cpf"
                         value="<?= htmlspecialchars($usuario['cpf']) ?>"
                         required
-                        style="width: 100%;"
+                        
                     >
 
                 </div>
@@ -108,7 +157,7 @@
                         name="email"
                         value="<?= htmlspecialchars($usuario['email']) ?>"
                         required
-                        style="width: 100%;"
+                       
                     >
 
                 </div>
@@ -124,7 +173,7 @@
                         id="telefone"
                         name="telefone"
                         value="<?= htmlspecialchars($usuario['telefone']) ?>"
-                        style="width: 100%;"
+                       
                     >
 
                 </div>
@@ -142,7 +191,7 @@
                     <select
                         id="tipo_usuario"
                         name="tipo_usuario"
-                        style="width: 100%; padding: 5px;"
+                      
                     >
 
                         <option
@@ -162,24 +211,8 @@
                     </select>
 
                 </div>
-
-                <div style="flex: 1;">
-
-                    <label for="foto_perfil">
-                        Alterar foto
-                    </label>
-
-                    <input
-                        type="file"
-                        id="foto_perfil"
-                        name="foto_perfil"
-                        accept="image/jpeg,image/png,image/webp"
-                        style="width: 100%;"
-                    >
-
-                </div>
-
             </div>
+                
 
             <div>
 
@@ -191,16 +224,9 @@
                 </button>
 
                 <a
-                    href="/projeto/public/?url=usuarios"
+                    href="<?= BASE_URL ?>?url=usuarios"
                     class="btn-secondary"
-                    style="
-                        margin-left: 10px;
-                        text-decoration: none;
-                        padding: 10px;
-                        background: #ccc;
-                        color: #000;
-                        border-radius: 4px;
-                    "
+                
                 >
                     CANCELAR
                 </a>
@@ -214,6 +240,29 @@
 </div>
 
 <?php require_once __DIR__ . '/../components/footer.php'; ?>
+
+<script>
+const inputFoto = document.querySelector('#foto_perfil');
+const previewFoto = document.querySelector('#previaFoto');
+
+inputFoto.addEventListener('change', function () {
+
+    const arquivo = this.files[0];
+
+    if (!arquivo) {
+        previeaFoto.innerHTML = '<span>Foto</span>';
+        return;
+    }
+
+    const imagem = document.createElement('img');
+
+    imagem.src = URL.createObjectURL(arquivo);
+    imagem.alt = 'Prévia da foto de perfil';
+
+    previewFoto.innerHTML = '';
+    previewFoto.appendChild(imagem);
+});
+</script>
 
 </body>
 </html>

@@ -12,30 +12,12 @@
 
     <title>Biblioteca Digital - Dashboard</title>
 
-    <link
-        rel="stylesheet"
-        href="/projeto/public/css/reset.css"
-    >
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/admin.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/tabela.css">
 
-    <link
-        rel="stylesheet"
-        href="/projeto/public/css/style.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/projeto/public/css/admin.css"
-    >
-
-    <link
-        rel="stylesheet"
-        href="/projeto/public/css/tabela.css"
-    >
-
-    <script
-        src="/projeto/public/js/botaoNav.js"
-        defer
-    ></script>
+    <script src="<?= BASE_URL ?>js/botaoNav.js"defer></script>
 
 </head>
 
@@ -55,7 +37,7 @@
 
             <div class="user-info">
 
-                <a href="/projeto/public/?url=logout">
+                <a href="<?= BASE_URL ?>?url=logout">
                     Sair
                 </a>
 
@@ -86,7 +68,7 @@
             </div>
 
             <a
-                href="/projeto/public/?url=usuarios"
+                href="<?= BASE_URL ?>?url=usuarios"
                 style="text-decoration: none; color: inherit;"
             >
 
@@ -166,7 +148,7 @@
                                 <?php if (!empty($recente['capa'])): ?>
 
                                     <img
-                                        src="/projeto/public/uploads/capas/<?= htmlspecialchars($recente['capa']) ?>"
+                                        src="<?= BASE_URL ?>uploads/capas/<?= htmlspecialchars($recente['capa']) ?>"
                                         alt="Capa de <?= htmlspecialchars($recente['titulo']) ?>"
                                         style="width: 60px; height: 80px; object-fit: cover; border-radius: 4px;"
                                     >

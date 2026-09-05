@@ -19,6 +19,13 @@ class UserController
 
     public function create()
     {
+        $old = $_SESSION['old'] ?? [];
+        $nome=$old['nome'] ?? '';
+        $email = $old['email'] ?? '';
+        $telefone = $old['telefone'] ?? '';
+        $cpf = $old['cpf'] ?? '';
+
+
         require_once __DIR__ . '/../Views/users/create.php';
     }
 
@@ -31,6 +38,15 @@ class UserController
         $senha = $_POST['senha'] ?? '';
         $tipo_usuario = $_POST['tipo_usuario'] ?? 'leitor';
 
+        $erros=[];
+
+        $_SESSION['old'] = [
+        'nome' => $nome,
+        'email' => $email,
+        'telefone' => $telefone,
+        'cpf' => $cpf];
+
+
         if (
             $nome === '' ||
             $email === '' ||
@@ -38,22 +54,51 @@ class UserController
             $cpf === '' ||
             $senha === ''
         ) {
-            $_SESSION['erro'] = 'Preencha todos os campos obrigatórios.';
-            header('Location: /projeto/public/?url=usuarios/novo');
-            exit;
+            $erros[] = 'Preencha todos os campos obrigatórios.';
+           
         }
 
         $model = new Usuario();
 
+
+        if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+            $erros[] = 'Informe um e-mail válido';
+                }
+
         if ($model->buscarPorEmail($email)) {
-            $_SESSION['erro'] = 'Este e-mail já está cadastrado.';
-            header('Location: /projeto/public/?url=usuarios/novo');
-            exit;
+            $erros[] = 'Este e-mail já está cadastrado.';
+            
+        }
+
+        if ($model->buscarPorCpf($cpf)){
+           $erros[] = 'Este cpf já esta cadastrado.';
+            
+        }
+
+        if (!preg_match('/^\d{11}$/', $cpf)) {
+           $erros[] ='O CPF deve conter exatamente 11 números.';
+        }
+
+        if (!preg_match('/^\d{10,11}$/', $telefone)) {
+           $erros[]  = 'O telefone deve conter 10 ou 11 números.';
+         
+        }
+
+         if(strlen($senha)<8){
+            $erros[] = 'A senha deve ter pelo menos 8 caracteres.';
+        }
+
+        if (!empty($erros)) {
+        $_SESSION['erro'] = $erros;
+
+        header('Location:'.BASE_URL.'?url=usuarios/novo');
+        exit;
         }
 
         $senha = password_hash($senha, PASSWORD_DEFAULT);
-
         $foto_perfil = null;
+
+       
 
         if (
             isset($_FILES['foto_perfil']) &&
@@ -96,12 +141,14 @@ class UserController
                 $tipo_usuario
             );
 
+            unset($_SESSION['old']);
             $_SESSION['sucesso'] = 'Usuário cadastrado com sucesso.';
+
         } catch (\PDOException $e) {
             $_SESSION['erro'] = 'Não foi possível cadastrar o usuário.';
         }
 
-        header('Location: /projeto/public/?url=usuarios');
+        header('Location:' .BASE_URL.'?url=usuarios');
         exit;
     }
 
@@ -110,7 +157,7 @@ class UserController
         $id = $_GET['id'] ?? null;
 
         if (!$id) {
-            header('Location: /projeto/public/?url=usuarios');
+            header('Location:' .BASE_URL.'?url=usuarios');
             exit;
         }
 
@@ -120,7 +167,7 @@ class UserController
 
         if (!$usuario) {
             $_SESSION['erro'] = 'Usuário não encontrado.';
-            header('Location: /projeto/public/?url=usuarios');
+            header('Location:' .BASE_URL.'?url=usuarios');
             exit;
         }
 
@@ -144,7 +191,7 @@ class UserController
             $cpf === ''
         ) {
             $_SESSION['erro'] = 'Preencha todos os campos obrigatórios.';
-            header('Location: /projeto/public/?url=usuarios');
+            header('Location:' .BASE_URL.'?url=usuarios');
             exit;
         }
 
@@ -154,7 +201,7 @@ class UserController
 
         if (!$usuario) {
             $_SESSION['erro'] = 'Usuário não encontrado.';
-            header('Location: /projeto/public/?url=usuarios');
+            header('Location:' .BASE_URL.'?url=usuarios');
             exit;
         }
 
@@ -162,7 +209,7 @@ class UserController
 
         if ($usuarioEmail && $usuarioEmail['id'] != $id) {
             $_SESSION['erro'] = 'Este e-mail já está cadastrado.';
-            header('Location: /projeto/public/?url=usuarios/editar&id=' . $id);
+            header('Location:' .BASE_URL.'?url=usuarios/editar&id=' . $id);
             exit;
         }
 
@@ -214,7 +261,7 @@ class UserController
             $_SESSION['erro'] = 'Não foi possível atualizar o usuário.';
         }
 
-        header('Location: /projeto/public/?url=usuarios');
+        header('Location:' .BASE_URL.'?url=usuarios');
         exit;
     }
 
@@ -223,7 +270,7 @@ class UserController
         $id = $_GET['id'] ?? null;
 
         if (!$id) {
-            header('Location: /projeto/public/?url=usuarios');
+            header('Location:' .BASE_URL.'?url=usuarios');
             exit;
         }
 
@@ -236,7 +283,24 @@ class UserController
             $_SESSION['erro'] = 'Não foi possível excluir o usuário.';
         }
 
-        header('Location: /projeto/public/?url=usuarios');
+        header('Location: '.BASE_URL.'?url=usuarios');
         exit;
+    }
+
+    public function perfil(){
+        $id = $_SESSION['usuario_id'];
+
+        $model = new Usuario();
+
+        $usuario = $model->buscarPorId($id);
+
+       if(!$usuario){
+        $_SESSION['erro'] = 'Usuário não encontrado.';
+        header ('Location:' .BASE_URL.'?url=login');
+        exit;
+       } 
+           require_once __DIR__ . '/../Views/users/perfil.php';
+
+
     }
 }

@@ -5,11 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Biblioteca Digital - Novo Livro</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
-    <link rel="stylesheet" href="/projeto/public/css/style.css">
-    <link rel="stylesheet" href="/projeto/public/css/tabela.css">
-
-    <script src="/projeto/public/js/botaoNav.js" defer></script>
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/formulario.css">
+    <script src="<?= BASE_URL ?>js/botaoNav.js" defer></script>
 </head>
 
 <body>
@@ -29,7 +28,7 @@
                 <?php endif; ?>
 
                 |
-                <a href="/projeto/public/?url=logout">Sair</a>
+                <a href="<?= BASE_URL ?>?url=logout">Sair</a>
             </div>
         </header>
 
@@ -44,13 +43,13 @@
         <?php endif; ?>
 
         <div style="margin-bottom: 20px;">
-            <a href="/projeto/public/?url=livros">
+            <a href="<?= BASE_URL ?>?url=livros">
                 &larr; Voltar para listagem
             </a>
         </div>
 
         <form
-            action="/projeto/public/?url=livros/salvar"
+            action="<?= BASE_URL ?>?url=livros/salvar"
             method="POST"
             enctype="multipart/form-data"
             class="form-container"
@@ -207,7 +206,7 @@
                 </button>
 
                 <a
-                    href="/projeto/public/?url=livros"
+                    href="<?= BASE_URL ?>?url=livros"
                     class="btn-secondary"
                     style="
                         margin-left: 10px;

@@ -6,8 +6,8 @@
 
     <title>Biblioteca Digital - Login</title>
 
-    <link rel="stylesheet" href="/projeto/public/css/reset.css">
-    <link rel="stylesheet" href="/projeto/public/css/login.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/reset.css">
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/login.css">
 </head>
 
 <body>
