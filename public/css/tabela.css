@@ -1,9 +1,9 @@
 .data-table {
     background: #e0e0e0;
-    width: 100%;
+    max-width: 100%;
     border: 1px solid #e5e7eb;
     border-radius: 10px;
-    overflow: hidden;
+    overflow:hidden;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
 }
 
@@ -50,14 +50,20 @@
     display: inline-block;
     text-decoration: none;
     cursor: pointer;
-    color: #000;
     background: #fff;
     border-radius: 5px;
     padding: 5px 10px;
-    border: 1px solid #000;
     font-size: 14px;
 }
-
+.btn-edit {
+        background-color: #ffffff;
+        color: #333;
+        border: 1px solid #ccc;
+    }
+.btn-delete{
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
 .btn-edit:hover {
     background: #a3c6ee;
 }
@@ -84,4 +90,87 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+@media screen and (min-width: 768px) and (max-width: 1024px) {
+    .data-table th, 
+    .data-table td {
+        padding: 10px 8px;
+        font-size: 0.85rem;
+    }
+
+   .btn-edit , .btn-delete  {
+        font-size: 0;  
+        padding: 8px 10px;
+}
+
+    .btn-edit i, 
+    .btn-delete i{
+        font-size: 1.1rem;
+
+    }
+
+}
+
+@media only screen and (max-width: 768px) {
+
+.data-table {
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+.data-table thead {
+    display: none;
+  }
+
+.data-table, .data-table tbody, .data-table tr, 
+.data-table td {
+    display: block;
+    width: 100%;
+}
+
+
+.data-table tbody tr {
+    background-color: #f8f9fa;
+    margin-bottom: 10px;
+    border-radius: 10px ;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+
+}
+
+.data-table td {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    text-align: right;
+    border-bottom: 1px dashed #e0e0e0;
+
+}
+
+
+.data-table td::before {
+    content: attr(data-label);
+    font-weight: bold;
+    color: #333;
+}  
+
+.data-table tbody tr:last-child td {
+    border-bottom: 1px dashed #e0e0e0;
+    }
+
+
+.data-table td:last-child{
+    border-bottom: none;
+}
+
+.btns-editar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+
+}
+
 }

@@ -102,7 +102,9 @@
             </a>
 
         </div>
-
+       
+        <div>
+            
         <table class="data-table">
 
             <thead>
@@ -139,23 +141,23 @@
 
                         <tr>
 
-                            <td>
+                            <td data-label="Nome">
                                 <?= htmlspecialchars($usuario['nome']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="CPF">
                                 <?= htmlspecialchars($usuario['cpf']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="E-mail">
                                 <?= htmlspecialchars($usuario['email']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Telefone">
                                 <?= htmlspecialchars($usuario['telefone']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Tipo de usuário">
                                 <?= htmlspecialchars($usuario['tipo_usuario']) ?>
                             </td>
 
@@ -166,7 +168,7 @@
                                     <a
                                         href="<?= BASE_URL ?>?url=usuarios/editar&id=<?= $usuario['id'] ?>"
                                         class="btn-edit"
-                                    >
+                                    ><i class="bi bi-pencil-square"></i>
                                         Editar
                                     </a>
 
@@ -174,7 +176,7 @@
                                         href="<?= BASE_URL ?>?url=usuarios/excluir&id=<?= $usuario['id'] ?>"
                                         class="btn-delete"
                                         onclick="return confirm('Tem certeza que deseja excluir este usuário?');"
-                                    >
+                                    ><i class="bi bi-trash"></i>
                                         Excluir
                                     </a>
 

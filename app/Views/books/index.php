@@ -147,7 +147,7 @@
 
                         <tr>
 
-                            <td>
+                            <td data-label="Capa">
 
                                 <?php if (!empty($livro['capa'])): ?>
 
@@ -165,25 +165,25 @@
 
                             </td>
 
-                            <td>
+                            <td data-label ="ISBN">
                                 <?= htmlspecialchars($livro['isbn']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Título">
                                 <?= htmlspecialchars($livro['nome_livro']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Autor">
                                 <?= htmlspecialchars($livro['autor']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Categoria">
                                 <?= htmlspecialchars($livro['categoria']) ?>
                                 -
                                 <?= htmlspecialchars($livro['subcategoria']) ?>
                             </td>
 
-                            <td>
+                            <td data-label="Ano">
                                 <?= date(
                                     'Y',
                                     strtotime($livro['ano_publicacao'])
@@ -202,7 +202,7 @@
                                         <a
                                             href="<?= BASE_URL ?>?url=livros/editar&id=<?= $livro['id_livro'] ?>"
                                             class="btn-edit"
-                                        >
+                                        ><i class="bi bi-pencil-square"></i>
                                             Editar
                                         </a>
 
@@ -210,7 +210,7 @@
                                             href="<?= BASE_URL ?>?url=livros/excluir&id=<?= $livro['id_livro'] ?>"
                                             class="btn-delete"
                                             onclick="return confirm('Tem certeza que deseja excluir este livro?');"
-                                        >
+                                        ><i class="bi bi-trash"></i>
                                             Excluir
                                         </a>
 
