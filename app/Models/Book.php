@@ -4,6 +4,9 @@ namespace app\Models;
 
 use Core\Model;
 
+use PDO;
+
+
 class Book extends Model
 {
     public function listar($busca = '')
@@ -26,23 +29,26 @@ class Book extends Model
                 INNER JOIN categoria c
                     ON s.id_categoria = c.id_categoria";
 
+        $parametros = [];
+
         if ($busca !== '') {
-            $sql .= " WHERE l.nome_livro LIKE :busca
-                      OR l.autor LIKE :busca
-                      OR l.isbn LIKE :busca";
+            $sql .= " WHERE l.nome_livro LIKE ?
+                      OR l.autor LIKE ?
+                      OR l.isbn LIKE ?";
+
+
+        $termo = '%'. $busca .'%';
+        $parametros = [$termo,$termo,$termo];
+
         }
 
         $sql .= " ORDER BY l.nome_livro ASC";
 
         $stmt = $this->db->prepare($sql);
 
-        if ($busca !== '') {
-            $stmt->bindValue(':busca', '%' . $busca . '%');
-        }
+        $stmt->execute($parametros);
 
-        $stmt->execute();
-
-        return $stmt->fetchAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function buscarPorId($id)

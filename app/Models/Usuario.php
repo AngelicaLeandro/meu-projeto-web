@@ -4,6 +4,8 @@ namespace app\Models;
 
 use Core\Model;
 
+use PDO;
+
 class Usuario extends Model
 {
     public function listar($busca = '')
@@ -18,23 +20,26 @@ class Usuario extends Model
                     foto_perfil
                 FROM usuario";
 
+        $parametros = [];
+
+
         if ($busca !== '') {
-            $sql .= " WHERE nome LIKE :busca
-                      OR cpf LIKE :busca
-                      OR email LIKE :busca";
+            $sql .= " WHERE nome LIKE ?
+                      OR cpf LIKE ?
+                      OR email LIKE ?";
+        
+        $termo ='%'. $busca . '%';
+        $parametros = [$termo,$termo,$termo];
+
         }
 
         $sql .= " ORDER BY nome ASC";
 
         $stmt = $this->db->prepare($sql);
 
-        if ($busca !== '') {
-            $stmt->bindValue(':busca', '%' . $busca . '%');
-        }
+        $stmt->execute($parametros);
 
-        $stmt->execute();
-
-        return $stmt->fetchAll();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function buscarPorId($id)

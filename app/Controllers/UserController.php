@@ -274,6 +274,12 @@ class UserController
             exit;
         }
 
+        if($id==$_SESSION['usuario_id']){
+            $_SESSION['erro'] = 'Não é possível excluir a própria conta.';
+            header('Location:' .BASE_URL.'?url=usuarios');
+            exit;
+        }
+
         $model = new Usuario();
 
         try {
